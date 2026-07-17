@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keystroke Dynamics Research</title>
+  <title>Nghiên cứu Động lực Gõ phím</title>
 
   <!-- CodeMirror -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.12/lib/codemirror.css" />
@@ -22,80 +22,80 @@
 </head>
 <body>
   <div class="container">
-    <h1 class="center-text" id="title">Keystroke Dynamics Research</h1>
+    <h1 class="center-text" id="title">Nghiên cứu Động lực Gõ phím</h1>
 
     <!-- Language selection -->
     <div class="center-text" id="language-selection">
       <label for="language">Select Language:</label>
       <select id="language" onchange="setLanguage(this.value)">
+        <option value="vi" selected>Tiếng Việt</option>
         <option value="en">English</option>
-        <option value="ko">Korean</option>
       </select>
     </div>
 
   <!-- Introduction -->
     <div id="introduction" class="introduction">
       <p id="introduction-text">
-        Traditional plagiarism detection tools, which primarily rely on direct comparisons between a user’s input and existing sources, often struggle to identify more sophisticated forms of cheating, such as extensive paraphrasing or the use of external assistance, including generative AI or other individuals.
+        Các công cụ phát hiện đạo văn truyền thống, vốn chủ yếu dựa vào việc so sánh trực tiếp giữa nội dung của người dùng và các nguồn có sẵn, thường gặp khó khăn trong việc phát hiện các hình thức gian lận tinh vi hơn, chẳng hạn như diễn giải lại trên diện rộng hoặc sử dụng sự trợ giúp từ bên ngoài, bao gồm AI tạo sinh hoặc người khác.
       </p>
-      <p id="objective-text"> 
-        Thus, this study aims to address academic dishonesty in coding by analyzing typing patterns and examining the differences in typing dynamics when individuals code and code trace compared to when they refer to or copy responses from ChatGPT. These differences are characterized by variations in thinking time, typing speed, and the frequency of editing actions during the programming and code tracing process.
+      <p id="objective-text">
+        Do đó, nghiên cứu này nhằm giải quyết vấn đề gian lận học thuật trong lập trình bằng cách phân tích các mẫu hình gõ phím và xem xét sự khác biệt trong động lực học gõ phím khi người tham gia tự viết mã và truy vết mã so với khi họ tham khảo hoặc sao chép câu trả lời từ ChatGPT. Những khác biệt này được thể hiện qua sự biến đổi về thời gian suy nghĩ, tốc độ gõ phím, và tần suất các thao tác chỉnh sửa trong quá trình lập trình và truy vết mã.
       </p>
 
-      <p><strong id="data-collection-process">Data Collection Process:</strong></p>
+      <p><strong id="data-collection-process">Quy trình Thu thập Dữ liệu:</strong></p>
 
-      <p id="data-collection-description">There are four different sessions for collecting data. In each session, participants will respond to six Python coding exercises, which are designed to invoke various cognitive load levels.</p>
-<p><strong id="session-number" style="color: black">You are currently on Retyping ChatGPT Session.</strong><br><br>In this session, participants will feed each prompt to ChatGPT, then retype the generated response, focusing on accurately transcribing the provided answers.</p>
-      
-      <p><strong id="evaluation-criteria">Evaluation Criteria:</strong></p>
-      <p id="evaluation-description">Upon submission, participant responses will be evaluated based on several criteria:</p>
+      <p id="data-collection-description">Có bốn phiên khác nhau để thu thập dữ liệu. Trong mỗi phiên, người tham gia sẽ trả lời sáu bài tập lập trình Python, được thiết kế để tạo ra các mức độ tải nhận thức khác nhau.</p>
+<p><strong id="session-number" style="color: black">Bạn hiện đang ở Phiên Gõ lại ChatGPT.</strong><br><br>Trong phiên này, người tham gia sẽ đưa từng câu hỏi vào ChatGPT, sau đó gõ lại phản hồi được tạo ra, tập trung vào việc sao chép chính xác các câu trả lời được cung cấp.</p>
+
+      <p><strong id="evaluation-criteria">Tiêu chí Đánh giá:</strong></p>
+      <p id="evaluation-description">Sau khi nộp bài, phản hồi của người tham gia sẽ được đánh giá dựa trên một số tiêu chí sau:</p>
       <ul id="evaluation-criteria-list">
-        <li id="grammatical-accuracy"><strong>Execution and Correctness</strong></li>
-        <li id="relevance"><strong>Structure and Alignment</strong></li>
-        <li id="length"><strong>Explanation Quality</strong></li>
+        <li id="grammatical-accuracy"><strong>Thực thi và Tính chính xác</strong></li>
+        <li id="relevance"><strong>Cấu trúc và Sự liên kết</strong></li>
+        <li id="length"><strong>Chất lượng Giải thích</strong></li>
       </ul>
       <p id="violation-note"></p>
-      <button id="participateButton" class="btn center-text">Participate</button>
+      <button id="participateButton" class="btn center-text">Tham gia</button>
     </div>
 
     <!-- User Information Form -->
     <div id="user-info-form" class="centered-form" style="display: none;">
       <h2 class="center-text" id="user-info-title">
-        Please provide your information to proceed:
+        Vui lòng cung cấp thông tin của bạn để tiếp tục:
       </h2>
 
       <form id="userInfoForm" class="form-center">
         <div class="form-group">
-          <label id="gender-label">Gender:<span class="required">*</span></label>
+          <label id="gender-label">Giới tính:<span class="required">*</span></label>
           <br />
           <input type="radio" name="gender" id="male" value="Male" required />
-          <label id="male-label" for="male">Male</label>
+          <label id="male-label" for="male">Nam</label>
 
           <input type="radio" name="gender" id="female" value="Female" required />
-          <label id="female-label" for="female">Female</label>
+          <label id="female-label" for="female">Nữ</label>
 
           <input type="radio" name="gender" id="other" value="Other" required />
-          <label id="other-label" for="other">Other</label>
+          <label id="other-label" for="other">Khác</label>
         </div>
 
         <div class="form-group">
-          <label id="age-label">Age:<span class="required">*</span></label>
+          <label id="age-label">Tuổi:<span class="required">*</span></label>
           <br />
           <input type="number" id="age" name="age" required />
         </div>
 
         <div class="form-group">
-          <label id="handedness-label">Handedness:<span class="required">*</span></label>
+          <label id="handedness-label">Tay thuận:<span class="required">*</span></label>
           <br />
           <input type="radio" id="right-handed" name="handedness" value="Right-handed" />
-          <label id="right-handed-label">Right-handed</label>
+          <label id="right-handed-label">Thuận tay phải</label>
 
           <input type="radio" id="left-handed" name="handedness" value="Left-handed" />
-          <label id="left-handed-label">Left-handed</label>
+          <label id="left-handed-label">Thuận tay trái</label>
         </div>
 
         <button type="submit" id="proceed-button" class="btn center-text">
-          Proceed to Questions
+          Tiếp tục đến Câu hỏi
         </button>
       </form>
 
