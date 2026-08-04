@@ -14,7 +14,7 @@ let keystrokes = [];
 let currentSession = window.FORCED_SESSION || 1;
 let userInfo = {};
 let totalQuestions = 0; // Track the total number of questions
-let language = 'vi'; // Default language
+let language = 'en'; // Default language
 let lastViewportWidth = window.innerWidth;
 let lastViewportHeight = window.innerHeight;
 let lastDevicePixelRatio = window.devicePixelRatio;
@@ -1374,7 +1374,8 @@ function attachParticipateHandler() {
 
 // Event listener when DOM is fully loaded
 document.addEventListener('DOMContentLoaded', () => {
-  setupWorker(); 
+  translateContent(language);
+  setupWorker();
   attachParticipateHandler();
 
   const userInfoForm = document.getElementById('userInfoForm');
