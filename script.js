@@ -146,107 +146,67 @@ let session2Questions = {
 
 let session3Questions = {
   en: [
-`Write a Python program that defines 5 variables: one <strong>integer</strong>, one <strong>float</strong>, one <strong>string</strong>, one <strong>boolean</strong>, and one <strong>list</strong>.
+`Student Score Analysis
+Level 1 — Remembering
 
-Use <strong>descriptive variable names</strong> that clearly indicate what each variable represents. If a variable name contains multiple words, separate the words with underscores, such as student_name or triangle_area.
+scores = [78, 92, 85, 67, 88, 95, 73]
+Functions: find_highest(scores), find_lowest(scores), calculate_average(scores), main()
+Return the highest score, lowest score, and average. Do not use max(), min(), or sum(). main() creates the list, calls each function, and prints:
+Highest score: 95
+Lowest score: 67
+Average score: 82.57`,
 
-Use any valid values.
+`Course Enrollment Dictionary
+Level 2 — Understanding
 
-Use the <strong>print()</strong> function and the <strong>type()</strong> function to print each value and its data type in the following format:
-<ul>
-  <li>[value] is a [data type]</li>
-</ul>
-Example output:
-<ul>
-  <li>10 is a &lt;class 'int'&gt;</li>
-</ul>`,
+course_enrollment = {"CSCI 110": 32, "CSCI 204": 28, "CSCI 311": 24, "MATH 201": 35}
+Functions: add_course(course_enrollment, course_code, enrollment), update_enrollment(course_enrollment, course_code, enrollment), find_course(course_enrollment, course_code), display_courses(course_enrollment), main()
+add_course() and update_enrollment() return True on success, False otherwise. find_course() returns the enrollment or None. Display format: CSCI 204: 30 students
+In main(), perform in order — add "CSCI 320" (20); attempt to add "CSCI 204" (40); update "CSCI 204" to 30; attempt to update "PHYS 211" to 25; search "CSCI 311" and "PHYS 211"; display all records. Print a clear message showing whether each operation succeeded.`,
 
-`The following Python code calculates the area of a rectangle:
+`Document Processing Stack
+Level 3 — Applying
+A department processes documents most-recent-first.
 
-\t1. length = 10
-\t2. width = 5
-\t3. area = length * width
-\t4. print("The area of the rectangle is:", area)
+actions = [("push", "Research Proposal"), ("push", "Travel Request"),
+           ("push", "Purchase Request"), ("peek",), ("pop",),
+           ("push", "Course Revision Form"), ("size",),
+           ("pop",), ("pop",), ("pop",), ("pop",)]
+Functions: push(stack, document), pop(stack), peek(stack), is_empty(stack), stack_size(stack), display_stack(stack), main()
+Use a Python list with its end as the top. push() returns the new size. pop() returns the top document or None if empty. peek() returns the top without removing it, or None. display_stack() prints top to bottom without modifying the stack. main() processes each action, printing the result and the stack after each — e.g. Added to stack: Purchase Request, The stack is empty. No document was removed.`,
 
-Write a Python program that uses the same general idea to calculate the area of a <strong>triangle</strong>.
+`Academic Advising Queue
+Level 4 — Analyzing
+Students see an adviser in arrival order; some leave first.
 
-Define variables for the <strong>base</strong> and <strong>height</strong> of the triangle. Use descriptive variable names, such as triangle_base and triangle_height.
+actions = [("arrive", "Aisha"), ("arrive", "Benjamin"), ("arrive", "Carlos"),
+           ("arrive", "Diana"), ("leave", "Carlos"), ("arrive", "Emily")]
+Functions: add_student(waiting_queue, student_name), assist_next_student(waiting_queue), remove_student(waiting_queue, student_name), display_queue(waiting_queue), main()
+Use a Python list. add_student() appends to the back. assist_next_student() removes and returns the front, or None if empty. remove_student() removes a named student and returns True, or False if not found — remaining students keep their order. main() processes all actions, displaying the queue after each and at the end — e.g. Aisha joined the queue., Carlos left the queue.
+In a comment above each function, state and justify its time complexity.`,
 
-Use the following formula:
-<ul>
-  <li>area = (base * height) / 2</li>
-</ul>
-Use the <strong>print()</strong> function to display the result in the following format:
-<ul>
-  <li>The area of the triangle is: [area]</li>
-</ul>`,
+`Sorting and Searching Course Scores
+Level 5 — Evaluating
 
-`Write a Python program that uses a <strong>for loop</strong> to calculate the sum of all <strong>odd numbers</strong> from 1 to 100, inclusive.
+course_scores = [78, 92, 85, 67, 88, 95, 73, 81, 90, 76]
+search_scores = [85, 90, 100]
+Functions: linear_search_score(course_scores, target_score), binary_search_score(sorted_scores, target_score), display_scores(course_scores), main()
+Both searches return the index when found, -1 otherwise. Linear searches the original list; binary searches a sorted copy (sorted() is allowed here). main() displays the original list, linear-searches every value in search_scores, displays the sorted list, then binary-searches the same values.
+Original Scores:
+78 92 85 67 88 95 73 81 90 76
+Score 85 found at index 5.
+Score 100 was not found.`,
 
-Use an <strong>if statement</strong> inside the loop to determine whether each number is odd.
+`Grocery List Manager
+Level 6 — Creating
 
-Hint: A number is even when number % 2 == 0.
-
-Use descriptive variable names.
-
-Use the <strong>print()</strong> function to display the result in the following format:
-<ul>
-  <li>The sum of all odd numbers from 1 to 100 is: [sum]</li>
-</ul>`,
-
-`The following Python program calculates and prints the sum of all values in a list:
-
-\t1. numbers = [2, 5, 8, 11, 14]
-\t2. total = 0
-\t3.
-\t4. for current_number in numbers:
-\t5. \ttotal += current_number
-
-\t6. print("Sum:", total)
-
-Rewrite the program using <strong>three functions</strong>:
-<ul>
-  <li>One function that accepts a list and returns the sum</li>
-  <li>One function that prints: Sum of the numbers in the list: [total]</li>
-  <li>One main() function that creates the list and calls the other two functions</li>
-</ul>
-Use <strong>descriptive names</strong> for functions, parameters, and variables.
-
-Add comments to identify lines that perform <strong>computation</strong> and lines that perform <strong>print/output</strong>.`,
-
-`Write <strong>two Python functions</strong> that calculate the factorial of a non-negative integer n:
-<ul>
-  <li>One function must use <strong>recursion</strong></li>
-  <li>One function must use an <strong>iterative approach</strong> without recursion</li>
-  <li>Both functions should accept n as a parameter and return the factorial of n</li>
-</ul>
-Write a <strong>main()</strong> function that defines a value for n, calls both factorial functions, and prints both results.
-
-After writing both functions, choose which approach you recommend based on <strong>readability</strong> and <strong>efficiency</strong>, and add a short <strong>docstring</strong> in your chosen function explaining your choice in 1-2 sentences.
-
-Use descriptive function names, parameter names, and variable names. If a name contains multiple words, separate the words with underscores.`,
-
-`Construct a Python program that simulates a basic <strong>ATM system</strong> using predefined transactions. Do <strong>not</strong> use the input() function.
-
-Use this starting data:
-
-\tstarting_balance = 1000
-\ttransaction_list = [
-\t\t("deposit", 200), ("withdraw", 150),
-\t\t("withdraw", 1200), ("deposit", 3000),
-\t\t("withdraw", 1200), ("deposit", 4000)
-\t]
-
-Your program must:
-<ul>
-  <li>Define <strong>deposit_money(current_balance, transaction_amount)</strong> to return the updated balance</li>
-  <li>Define <strong>withdraw_money(current_balance, transaction_amount)</strong> to return the updated balance and whether the withdrawal was successful</li>
-  <li>When a withdrawal is denied print <strong>"Withdrawal denied. Insufficient funds."</strong></li>
-  <li>Define <strong>main()</strong> to loop through the transactions, call the correct function, and update the balance</li>
-  <li>After each successful transaction, print: <strong>Transaction: [transaction_type], Amount: [transaction_amount], Balance: [current_balance]</strong></li>
-  <li>After all transactions, print: <strong>Final account balance: [final_balance]</strong></li>
-</ul>
-Use descriptive function names, parameter names, and variable names.`
+groceries = [("Milk", 2), ("Bread", 1), ("Eggs", 12),
+             ("Rice", 1), ("Apples", 6), ("Chicken", 2)]
+shopping_requests = ["Eggs", "Milk", "Chocolate", "Rice", "Bananas", "Bread"]
+Functions: create_grocery_table(groceries), add_item(grocery_table, item_name, quantity), remove_item(grocery_table, item_name), display_grocery_list(grocery_table), main()
+Convert the list into a dictionary {item_name: quantity}. Add "Cheese" (1); attempt to add "Milk" again; remove "Rice"; attempt to remove "Coffee" — print a message for each. Then queue all requests in a list and process them FIFO, printing whether each was found and its quantity. Finally display the table alphabetically without sort() or sorted().
+Cheese was added.        Item found: Eggs, Quantity: 12
+Milk already exists.     Chocolate was not found.`
   ],
   vi: [
 `Viết một chương trình Python định nghĩa 5 biến: một <strong>số nguyên (integer)</strong>, một <strong>số thực (float)</strong>, một <strong>chuỗi (string)</strong>, một <strong>giá trị boolean</strong>, và một <strong>danh sách (list)</strong>.
